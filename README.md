@@ -6,6 +6,18 @@
 2. Phân loại lành / ác tính (Classification): `EfficientNetV2-S` (`models/busi_effcientnet_v2.pt`) phân loại 3 nhóm `benign`, `malignant`, `normal`.
 3.Trợ lý hỏi đáp lâm sàng (Clinical Chatbot): Tích hợp `Gemini 3.5 Flash Lite` (dự phòng `Gemma 4 31B` và bộ trả lời cục bộ), giải thích kết quả bám sát số liệu của 2 mô hình và trả lời câu hỏi chuyên môn tuyến vú bằng tiếng Việt.
 
+## Kiến trúc tổng quát
+
+Quy trình tiền xử lý (bộ lọc CLAHE), chia tập dữ liệu BUSI (70% train / 15% validation / 15% test), tăng cường dữ liệu, huấn luyện song song `Attention UNet` và `EfficientNetV2` và đánh giá kết quả trên tập kiểm thử:
+
+![Kiến trúc tổng quát hệ thống](docs/images/architecture.jpg)
+
+## Giao diện ứng dụng web
+
+Trạm đọc ảnh trực quan kết hợp kết quả phân đoạn tổn thương, phân loại lành/ác tính, chỉ số hình thái và trợ lý hỏi đáp lâm sàng:
+
+![Giao diện trang web hỗ trợ chẩn đoán siêu âm vú](docs/images/web_ui.jpg)
+
 ## Cấu trúc thư mục
 
 - `app/`: Backend FastAPI (`api/`, `models_arch/`, `services/`, `schemas/`).
